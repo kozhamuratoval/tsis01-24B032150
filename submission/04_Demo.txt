@@ -1,4 +1,7 @@
-URL: https://
+URL: https://24b032150.gt.tc/
 Commit: v1.0
-Test credentials: see submission form / not required
+Test credentials: not required
 Known limitations:
+- Achievements are not published yet
+- Search engines index only the default Kazakh text (translations are applied by JavaScript)
+- InfinityFree free plan limits and possible short downtime

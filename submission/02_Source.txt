@@ -1,2 +1,2 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/kozhamuratoval/tsis01-24B032150
+Vibe platform project (Claude chat, shared): https://claude.ai/share/d609bbb1-59fc-40ec-970d-39548c6ac6a0

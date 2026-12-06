@@ -1,17 +1,21 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B032150",
+  "full_name": "Liana Kozhamuratova",
+  "group": "Tue, 13 - 16",
+  "site_url": "https://24b032150.gt.tc/",
+  "repo_url": "https://github.com/kozhamuratoval/tsis01-24B032150",
   "release_tag": "v1.0",
-  "vibe_platform": "",
-  "vibe_project_url": "",
+  "vibe_platform": "Claude (claude.ai)",
+  "vibe_project_url": "https://claude.ai/share/d609bbb1-59fc-40ec-970d-39548c6ac6a0",
   "languages": [
     "kk",
     "ru",
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Achievements are not published yet",
+    "Search engines index only the default Kazakh text (translations are applied by JavaScript)",
+    "InfinityFree free plan limits and possible short downtime"
+  ]
 }

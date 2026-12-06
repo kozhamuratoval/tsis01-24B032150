@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Лиана Қожамұратова — жеке сайт</title>
+  <meta name="description" content="Лиана Қожамұратова — ҚБТУ студенті және iOS әзірлеушісі.">
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Негізгі мазмұнға өту</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#intro" data-i18n-aria="brand" aria-label="Лиана Қожамұратова">
+        <span class="brand-mark" aria-hidden="true">LK</span>
+        <span class="brand-name" data-i18n="brand">Лиана Қожамұратова</span>
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language / Тіл / Язык">
+          <button type="button" class="lang-btn" data-lang="kk" data-testid="lang-kk" aria-pressed="false" lang="kk">KK</button>
+          <button type="button" class="lang-btn" data-lang="ru" data-testid="lang-ru" aria-pressed="false" lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" data-testid="lang-en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span class="visually-hidden" data-i18n="menu">Мәзір</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="site-nav" class="site-nav" data-i18n-aria="nav_label" aria-label="Негізгі мәзір">
+      <ul>
+        <li><a href="#education" data-i18n="nav_education">Білім</a></li>
+        <li><a href="#subjects" data-i18n="nav_subjects">Пәндер</a></li>
+        <li><a href="#activities" data-i18n="nav_activities">Хобби</a></li>
+        <li><a href="#projects" data-i18n="nav_projects">Жобалар</a></li>
+        <li><a href="#plans" data-i18n="nav_plans">Жоспарлар</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Байланыс</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="intro" class="hero" data-section="intro">
+      <div class="hero-text">
+        <p class="eyebrow" data-i18n="intro_eyebrow">ҚБТУ · Ақпараттық жүйелер · 3-курс</p>
+        <h1 data-i18n="intro_title">Сәлем, мен Лиана Қожамұратовамын</h1>
+        <p class="lead" data-i18n="intro_text">Мен ҚБТУ-дың «Ақпараттық жүйелер» мамандығының 3-курс студентімін және iOS әзірлеушімін. Swift, TypeScript және Python тілдерімен жұмыс істеймін.</p>
+        <a class="btn" href="#projects" data-i18n="intro_cta">Жобаларымды көру</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="leaf leaf-1"></span>
+        <span class="leaf leaf-2"></span>
+        <span class="hero-initials">LK</span>
+      </div>
+    </section>
+
+    <section id="education" class="section" data-section="education" aria-labelledby="h-education">
+      <h2 id="h-education" data-i18n="education_title">Білім</h2>
+      <div class="cards two">
+        <article class="card">
+          <p class="card-label" data-i18n="edu_uni_label">Университет</p>
+          <h3 data-i18n="edu_uni_name">Қазақстан-Британ техникалық университеті (ҚБТУ), Алматы</h3>
+          <p data-i18n="edu_uni_school">Ақпараттық технологиялар және инженерия мектебі (SITE)</p>
+          <p data-i18n="edu_uni_major">Мамандық: Ақпараттық жүйелер, 3-курс</p>
+        </article>
+        <article class="card">
+          <p class="card-label" data-i18n="edu_school_label">Мектеп</p>
+          <h3 data-i18n="edu_school_name">Абай атындағы мектеп</h3>
+          <p data-i18n="edu_school_city">Қызылорда қаласы</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="subjects" class="section" data-section="subjects" aria-labelledby="h-subjects">
+      <h2 id="h-subjects" data-i18n="subjects_title">Өтілген пәндер</h2>
+      <ul class="subject-list">
+        <li class="card"><h3 data-i18n="subj1_name">Дискретті математика</h3><p data-i18n="subj1_desc">Логика, жиындар, комбинаторика және графтар теориясы — алгоритмдердің математикалық негізі.</p></li>
+        <li class="card"><h3 data-i18n="subj2_name">Бағдарламалау 1 және 2</h3><p data-i18n="subj2_desc">Бағдарламалау негіздері: айнымалылар, шарттар, циклдер, функциялар және деректер құрылымдары.</p></li>
+        <li class="card"><h3 data-i18n="subj3_name">Математикалық талдау 1 және 2</h3><p data-i18n="subj3_desc">Шектер, туындылар, интегралдар және қатарлар.</p></li>
+        <li class="card"><h3 data-i18n="subj4_name">Объектіге бағытталған бағдарламалау</h3><p data-i18n="subj4_desc">Кластар, инкапсуляция, мұрагерлік және полиморфизм; кодты түсінікті құрылымдау.</p></li>
+        <li class="card"><h3 data-i18n="subj5_name">Веб-әзірлеу</h3><p data-i18n="subj5_desc">HTML, CSS және JavaScript көмегімен веб-беттерді жасау және жариялау.</p></li>
+      </ul>
+    </section>
+
+    <section id="activities" class="section" data-section="activities" aria-labelledby="h-activities">
+      <h2 id="h-activities" data-i18n="activities_title">Хоббилер мен белсенділік</h2>
+      <div class="cards two">
+        <article class="card">
+          <h3 data-i18n="hobbies_title">Хоббилер</h3>
+          <ul class="chips">
+            <li data-i18n="hobby1">Йога</li>
+            <li data-i18n="hobby2">Жүзу</li>
+            <li data-i18n="hobby3">Компьютерлік ойындар</li>
+            <li data-i18n="hobby4">Таза ауада серуендеу</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 data-i18n="extra_title">Сабақтан тыс</h3>
+          <p data-i18n="extra_text">nFactorial Incubator бағдарламасына қатыстым, онда Web Analyzer жобасын жасадым.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section" data-section="projects" aria-labelledby="h-projects">
+      <h2 id="h-projects" data-i18n="projects_title">Жобалар мен тәжірибе</h2>
+      <div class="cards two">
+        <article class="card">
+          <p class="card-label" data-i18n="proj1_label">Жоба · nFactorial Incubator</p>
+          <h3>Web Analyzer</h3>
+          <p data-i18n="proj1_desc">nFactorial Incubator бағдарламасы кезінде жасалған веб-жоба.</p>
+        </article>
+        <article class="card">
+          <p class="card-label" data-i18n="proj2_label">Жұмыс тәжірибесі</p>
+          <h3>Selana.nl</h3>
+          <p data-i18n="proj2_desc">Selana.nl компаниясында iOS әзірлеуші болып жұмыс істедім (Swift).</p>
+        </article>
+      </div>
+      <h3 class="sub-title" data-i18n="skills_title">Дағдылар</h3>
+      <ul class="chips">
+        <li>Swift</li>
+        <li>TypeScript</li>
+        <li>Python</li>
+      </ul>
+    </section>
+
+    <section id="plans" class="section" data-section="plans" aria-labelledby="h-plans">
+      <h2 id="h-plans" data-i18n="plans_title">Болашақ жоспарлар</h2>
+      <p class="card" data-i18n="plans_text">iOS әзірлеуші ретінде жұмысымды жалғастырып, мобильді әзірлеу саласында дамуды жоспарлап отырмын.</p>
+    </section>
+
+    <section id="contact" class="section" data-section="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact" data-i18n="contact_title">Байланыс</h2>
+      <div class="card contact-card">
+        <p data-i18n="contact_text">Маған LinkedIn арқылы хабарласуға болады. Телефон нөмірі мен мекенжайымды жарияламаймын.</p>
+        <a class="btn" href="https://www.linkedin.com/in/liana-kozhamuratova-317348225/" target="_blank" rel="noopener noreferrer" data-i18n="contact_link" data-i18n-aria="contact_link_aria" aria-label="LinkedIn профилі (жаңа қойындыда ашылады)">LinkedIn профилі</a>
+      </div>
+    </section>
+
+    <section id="privacy" class="section" data-section="privacy" aria-labelledby="h-privacy">
+      <h2 id="h-privacy" data-i18n="privacy_title">Құпиялылық</h2>
+      <p class="privacy-note" data-i18n="privacy_text">Бұл сайт cookie мен аналитиканы қолданбайды. Браузеріңізде тек таңдалған тіл сақталады. Телефон, мекенжай, бағалар мен құжаттар жарияланбайды.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer">© 2026 Лиана Қожамұратова. Сайт Claude жасанды интеллектінің көмегімен жасалды.</p>
+  </footer>
+
+  <script src="js/i18n.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+--- /home/claude/before_refactor/src/js/main.js	2026-12-06 16:06:21.993199918 +0500
++++ src/js/main.js	2026-12-06 16:06:44.016640887 +0500
+@@ -1,94 +1,77 @@
+-/* Language switching and mobile menu. No external libraries. */
+-(function () {
++/* Language switching and mobile menu. No external libraries.
++   Content lives in js/i18n.js; this file only applies it. */
++(() => {
+   "use strict";
+ 
+-  var SUPPORTED = ["kk", "ru", "en"];
+-  var DEFAULT_LANG = "kk";
+-  var STORAGE_KEY = "site-lang";
+-
+-  function readSaved() {
+-    try {
+-      return window.localStorage.getItem(STORAGE_KEY);
+-    } catch (e) {
+-      return null; // storage blocked (private mode): fall back to default
+-    }
+-  }
+-
+-  function save(lang) {
+-    try {
+-      window.localStorage.setItem(STORAGE_KEY, lang);
+-    } catch (e) {
+-      /* ignore: language still switches, it is just not remembered */
+-    }
+-  }
+-
+-  function pickInitialLang() {
+-    var fromUrl = new URLSearchParams(window.location.search).get("lang");
+-    if (SUPPORTED.indexOf(fromUrl) !== -1) return fromUrl;
+-    var saved = readSaved();
+-    if (SUPPORTED.indexOf(saved) !== -1) return saved;
+-    return DEFAULT_LANG;
++  const SUPPORTED = ["kk", "ru", "en"];
++  const DEFAULT_LANG = "kk";
++  const STORAGE_KEY = "site-lang";
++
++  const root = document.documentElement;
++  const langButtons = document.querySelectorAll(".lang-btn");
++  const menuButton = document.querySelector('[data-testid="menu"]');
++  const nav = document.getElementById("site-nav");
++
++  /* ---------- storage (may be blocked, e.g. private mode) ---------- */
++  const storage = {
++    get() {
++      try { return window.localStorage.getItem(STORAGE_KEY); } catch { return null; }
++    },
++    set(value) {
++      try { window.localStorage.setItem(STORAGE_KEY, value); } catch { /* not remembered, still works */ }
++    },
++  };
++
++  const isSupported = (lang) => SUPPORTED.includes(lang);
++
++  function initialLang() {
++    const fromUrl = new URLSearchParams(window.location.search).get("lang");
++    if (isSupported(fromUrl)) return fromUrl;
++    const saved = storage.get();
++    return isSupported(saved) ? saved : DEFAULT_LANG;
++  }
++
++  /* ---------- translation ---------- */
++  function translate(selector, attribute, dict, apply) {
++    document.querySelectorAll(selector).forEach((el) => {
++      const key = el.getAttribute(attribute);
++      if (Object.hasOwn(dict, key)) apply(el, dict[key]);
++    });
+   }
+ 
+   function applyLang(lang) {
+-    var dict = window.I18N && window.I18N[lang];
++    const dict = window.I18N?.[lang];
+     if (!dict) return;
+ 
+-    document.documentElement.lang = lang;
++    root.lang = lang;
+     document.title = dict.page_title;
+-    var meta = document.querySelector('meta[name="description"]');
+-    if (meta) meta.setAttribute("content", dict.page_description);
++    document.querySelector('meta[name="description"]')?.setAttribute("content", dict.page_description);
+ 
+-    var nodes = document.querySelectorAll("[data-i18n]");
+-    for (var i = 0; i < nodes.length; i++) {
+-      var key = nodes[i].getAttribute("data-i18n");
+-      if (Object.prototype.hasOwnProperty.call(dict, key)) {
+-        nodes[i].textContent = dict[key];
+-      }
+-    }
+-
+-    var buttons = document.querySelectorAll(".lang-btn");
+-    for (var j = 0; j < buttons.length; j++) {
+-      var active = buttons[j].getAttribute("data-lang") === lang;
+-      buttons[j].setAttribute("aria-pressed", active ? "true" : "false");
+-    }
+-    save(lang);
+-  }
++    // textContent only: content is never parsed as HTML
++    translate("[data-i18n]", "data-i18n", dict, (el, text) => { el.textContent = text; });
++    translate("[data-i18n-aria]", "data-i18n-aria", dict, (el, text) => el.setAttribute("aria-label", text));
+ 
+-  function setupLangButtons() {
+-    var buttons = document.querySelectorAll(".lang-btn");
+-    for (var i = 0; i < buttons.length; i++) {
+-      buttons[i].addEventListener("click", function (event) {
+-        applyLang(event.currentTarget.getAttribute("data-lang"));
+-      });
+-    }
++    langButtons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang)));
++    storage.set(lang);
+   }
+ 
+-  function setupMenu() {
+-    var button = document.querySelector('[data-testid="menu"]');
+-    var nav = document.getElementById("site-nav");
+-    if (!button || !nav) return;
+-
+-    function close() {
+-      nav.classList.remove("open");
+-      button.setAttribute("aria-expanded", "false");
+-    }
+-
+-    button.addEventListener("click", function () {
+-      var open = nav.classList.toggle("open");
+-      button.setAttribute("aria-expanded", open ? "true" : "false");
+-    });
++  /* ---------- mobile menu ---------- */
++  function setMenu(open) {
++    if (!menuButton || !nav) return;
++    nav.classList.toggle("open", open);
++    menuButton.setAttribute("aria-expanded", String(open));
++  }
+ 
+-    nav.addEventListener("click", function (event) {
+-      if (event.target.tagName === "A") close();
+-    });
++  /* ---------- events ---------- */
++  langButtons.forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
+ 
+-    document.addEventListener("keydown", function (event) {
+-      if (event.key === "Escape") close();
+-    });
+-  }
++  menuButton?.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
++  nav?.addEventListener("click", (event) => {
++    if (event.target.closest("a")) setMenu(false);
++  });
++  document.addEventListener("keydown", (event) => {
++    if (event.key === "Escape") setMenu(false);
++  });
+ 
+-  setupLangButtons();
+-  setupMenu();
+-  applyLang(pickInitialLang());
++  applyLang(initialLang());
+ })();

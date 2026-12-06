@@ -1,1 +1,21 @@
 test_id,ac_id,category,steps,expected,actual,result,date,evidence,fix
+T-01,AC-01,language,Open home and click RU (Playwright desktop 1280 px),Russian text; html lang=ru; Russian title,Russian text; html lang=ru; title in Russian,PASS,2026-12-06,docs/evidence/automated_results.json; docs/evidence/desktop_ru.png,
+T-02,AC-02,language,Click KK,Kazakh text; html lang=kk; Kazakh title,Kazakh text; html lang=kk; title in Kazakh,PASS,2026-12-06,docs/evidence/automated_results.json; docs/evidence/desktop_kk.png,
+T-03,,language,Click EN,English text; html lang=en,English text; html lang=en,PASS,2026-12-06,docs/evidence/automated_results.json; docs/evidence/desktop_en.png,
+T-04,AC-06,language,Select EN then reload page,Page stays in English,Page stayed in English,PASS,2026-12-06,docs/evidence/automated_results.json,
+T-05,AC-03,content,Read Projects section,Web Analyzer; Selana.nl; Swift TypeScript Python shown,All shown,PASS,2026-12-06,docs/evidence/automated_results.json,
+T-06,AC-07,content,Read Education and Subjects sections,KBTU; major; high school; 5 subjects,KBTU; Information Systems; Abay School; 5 subjects,PASS,2026-12-06,docs/evidence/automated_results.json,
+T-07,AC-04,responsive,375 px mobile viewport; switch KK RU EN; tap menu; tap Projects link,No horizontal scroll; menu opens and closes,scrollWidth <= width in all 3 languages; menu hidden->shown->closed,PASS,2026-12-06,docs/evidence/t07_mobile_375.png,
+T-08,AC-05,privacy,Read Contact section and whole page text,LinkedIn link over https; no phone number or tel: link,https://www.linkedin.com/...; no phone found,PASS,2026-12-06,docs/evidence/automated_results.json,
+T-09,AC-08,accessibility,Load page and press Tab once,Skip link focused and visible,Skip link focused,PASS,2026-12-06,docs/evidence/automated_results.json,
+T-10,,markers,Check data-section (8 values) and data-testid lang-kk lang-ru lang-en,All markers present,All present,PASS,2026-12-06,docs/evidence/automated_results.json,
+T-11,,accessibility,Check meta charset utf-8; viewport; title; alt on images,All present; 0 images without alt,All present; 0 images without alt,PASS,2026-12-06,docs/evidence/automated_results.json,
+T-12,,links,Check all anchors resolve; no http:// links or assets; no JS errors,No broken links; no insecure assets; no errors,None found,PASS,2026-12-06,docs/evidence/automated_results.json,
+T-13,,security,Scan repository text files for password/api_key/secret/token assignments,No secrets,None found,PASS,2026-12-06,docs/evidence/automated_results.json,
+T-14,,language,Compare keys of kk ru en dictionaries in i18n.js,Same keys in all languages,58 keys in each,PASS,2026-12-06,docs/evidence/automated_results.json,
+T-15,,deployed,Open https://24b032150.gt.tc/ on desktop and click KK RU EN,Hosted site loads and switches all three languages,Loaded; KK RU EN text and navigation switched correctly,PASS,2026-12-06,docs/evidence/deployed_kk.png; docs/evidence/deployed_ru.png; docs/evidence/deployed_en.png,
+T-16,AC-04,responsive,Open https://24b032150.gt.tc/ on iPhone (mobile browser); switch EN and RU; open menu; scroll to Contact and Privacy,No horizontal scroll; menu works; all text readable,No horizontal scroll; menu and language buttons work; Contact and Privacy readable in EN and RU,PASS,2026-12-06,docs/evidence/deployed_mobile_en.png; docs/evidence/deployed_mobile_ru.png,
+T-17,AC-01,manual,Another person (family member) used the deployed site on iPhone 15 Pro: switched languages and navigated sections,Site understandable; languages and navigation work,Everything worked; no remarks,PASS,2026-12-06,docs/04_testing.md (manual user testing),
+T-18,,deployed,Open the deployed site and check the address bar connection,Site served over HTTPS without security warning,HTTPS without warning (checked by Liana),PASS,2026-12-06,docs/06_deployment.md,
+T-19,AC-08,accessibility,Keyboard Tab through header links/buttons; measure focus outline contrast against header background,Focus outline contrast >= 3:1,Outline #c8a47e on #22362a = 5.57:1 (was 1.97:1 before review fix R-01),PASS,2026-12-06,docs/evidence/review_style.css.diff,R-01
+T-20,,security,Load page with Content-Security-Policy meta; switch languages; watch console,No CSP violations; site works,No violations; languages switch,PASS,2026-12-06,docs/evidence/review_index_html.diff,R-03

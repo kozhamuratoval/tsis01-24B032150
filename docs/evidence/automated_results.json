@@ -1,0 +1,58 @@
+{
+ "T-01": [
+  "PASS",
+  "html lang=ru, RU text + title"
+ ],
+ "T-02": [
+  "PASS",
+  "html lang=kk, KK text + title"
+ ],
+ "T-03": [
+  "PASS",
+  "html lang=en, EN text"
+ ],
+ "T-04": [
+  "PASS",
+  "language kept after reload"
+ ],
+ "T-05": [
+  "PASS",
+  "projects + skills shown"
+ ],
+ "T-06": [
+  "PASS",
+  "education ok, 5 subjects"
+ ],
+ "T-10": [
+  "PASS",
+  "missing sections: []"
+ ],
+ "T-11": [
+  "PASS",
+  "meta ok=True, images without alt=0"
+ ],
+ "T-12": [
+  "PASS",
+  "broken anchors=[] insecure=[] js errors=[]"
+ ],
+ "T-08": [
+  "PASS",
+  "LinkedIn over HTTPS, no phone"
+ ],
+ "T-09": [
+  "PASS",
+  "first focus = skip-link"
+ ],
+ "T-07": [
+  "PASS",
+  "overflow={'kk': False, 'ru': False, 'en': False} menu hidden->shown->closed=True,True,True"
+ ],
+ "T-14": [
+  "PASS",
+  "58 keys per language"
+ ],
+ "T-13": [
+  "PASS",
+  "files with secret-like strings: []"
+ ]
+}

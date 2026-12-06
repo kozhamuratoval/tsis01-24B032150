@@ -1,0 +1,11 @@
+--- /home/claude/before_review_src/js/main.js	2026-12-06 16:17:38.544915101 +0500
++++ src/js/main.js	2026-12-06 16:17:38.563260137 +0500
+@@ -35,7 +35,7 @@
+   function translate(selector, attribute, dict, apply) {
+     document.querySelectorAll(selector).forEach((el) => {
+       const key = el.getAttribute(attribute);
+-      if (Object.hasOwn(dict, key)) apply(el, dict[key]);
++      if (Object.prototype.hasOwnProperty.call(dict, key)) apply(el, dict[key]);
+     });
+   }
+ 

@@ -1,0 +1,25 @@
+--- /home/claude/before_review_src/index.html	2026-12-06 16:17:38.544926573 +0500
++++ src/index.html	2026-12-06 16:17:38.776750981 +0500
+@@ -3,9 +3,11 @@
+ <head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
++  <meta name="referrer" content="strict-origin-when-cross-origin">
+   <title>Лиана Қожамұратова — жеке сайт</title>
+   <meta name="description" content="Лиана Қожамұратова — ҚБТУ студенті және iOS әзірлеушісі.">
+-  <link rel="stylesheet" href="css/style.css?v=3">
++  <link rel="stylesheet" href="css/style.css?v=4">
+ </head>
+ <body>
+   <a class="skip-link" href="#main" data-i18n="skip">Негізгі мазмұнға өту</a>
+@@ -149,7 +151,7 @@
+     <p data-i18n="footer">© 2026 Лиана Қожамұратова. Сайт Claude жасанды интеллектінің көмегімен жасалды.</p>
+   </footer>
+ 
+-  <script src="js/i18n.js?v=3"></script>
+-  <script src="js/main.js?v=3"></script>
++  <script src="js/i18n.js?v=4"></script>
++  <script src="js/main.js?v=4"></script>
+ </body>
+ </html>

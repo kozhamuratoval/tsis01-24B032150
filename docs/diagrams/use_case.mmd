@@ -1,0 +1,28 @@
+%% Use-case diagram (Mermaid flowchart notation)
+%% Left actor: Visitor. Right actor: Recruiter / Teacher.
+flowchart LR
+  V((Visitor))
+  subgraph Site["Personal website"]
+    direction TB
+    UC1([Switch language KK / RU / EN])
+    UC2([Read introduction])
+    UC9([Navigate with mobile menu])
+    UC4([View hobbies and activities])
+    UC8([Read privacy statement])
+    UC3([View education and subjects])
+    UC5([View projects and skills])
+    UC6([Read future plans])
+    UC7([Open LinkedIn contact])
+  end
+  R((Recruiter / Teacher))
+  V --- UC1
+  V --- UC2
+  V --- UC9
+  V --- UC4
+  V --- UC8
+  V --- UC3
+  UC1 --- R
+  UC3 --- R
+  UC5 --- R
+  UC6 --- R
+  UC7 --- R

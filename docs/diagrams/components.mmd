@@ -1,0 +1,19 @@
+%% Component diagram
+flowchart TB
+  subgraph Browser
+    HTML["index.html<br/>semantic structure, data-section, data-i18n keys"]
+    CSS["css/style.css<br/>green/brown theme, mobile-first layout"]
+    I18N["js/i18n.js<br/>content: kk / ru / en dictionaries"]
+    MAIN["js/main.js<br/>language switcher + mobile menu"]
+    LS[("localStorage<br/>site-lang")]
+  end
+  HOST["InfinityFree hosting (HTTPS)<br/>htdocs/"]
+  LI["LinkedIn profile (external, HTTPS)"]
+  HOST -->|serves| HTML
+  HTML --> CSS
+  HTML --> I18N
+  HTML --> MAIN
+  MAIN -->|reads| I18N
+  MAIN -->|updates text, lang, title| HTML
+  MAIN <-->|save / load language| LS
+  HTML -->|link| LI

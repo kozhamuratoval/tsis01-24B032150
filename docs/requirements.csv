@@ -1,1 +1,35 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,Visitor can switch language between Kazakh Russian and English on every main page,high,1
+FR-02,FR,,Switching language updates <html lang> page title and meta description,high,1
+FR-03,FR,,Site remembers the selected language between visits,medium,2
+FR-04,FR,,Home section shows name short introduction and link to projects,high,1
+FR-05,FR,,Education section shows KBTU major school and previous high school,high,1
+FR-06,FR,,Subjects section lists completed subjects with short accurate descriptions,high,1
+FR-07,FR,,Activities section shows hobbies and extracurricular activities,medium,1
+FR-08,FR,,Projects section shows projects work experience and skills,high,1
+FR-09,FR,,Plans section describes future study or career plans,medium,1
+FR-10,FR,,Contact section gives a LinkedIn link and a short privacy statement,high,1
+FR-11,FR,,Navigation links to every section; on small screens it is in a toggle menu,high,2
+NFR-01,NFR,,Responsiveness: no horizontal scrolling at 375 px width; layout adapts at 720 and 960 px,high,1
+NFR-02,NFR,,Accessibility: semantic landmarks skip link visible focus alt text aria-pressed on language buttons,high,2
+NFR-03,NFR,,Privacy: no phone home address grades documents cookies analytics or forms,high,1
+NFR-04,NFR,,Security: HTTPS only; no secrets in repository; no http:// assets; no third-party scripts,high,2
+NFR-05,NFR,,Performance: no frameworks; page loads without external requests except the LinkedIn link,medium,2
+NFR-06,NFR,,Maintainability: texts kept in js/i18n.js separate from HTML and CSS; README and AGENTS describe conventions,medium,1
+NFR-07,NFR,,Usability: language switcher stays visible in the sticky header while scrolling,medium,2
+US-01,US,FR-01,As a Russian-speaking visitor I want to read the site in Russian,high,1
+US-02,US,FR-02,As a Kazakh-speaking visitor I want the whole page including its title in Kazakh,high,1
+US-03,US,FR-08,As a recruiter I want to see projects work experience and skills quickly,high,1
+US-04,US,FR-11,As a mobile visitor I want a menu to reach every section without horizontal scrolling,high,2
+US-05,US,FR-10,As a visitor I want to contact Liana without seeing her private data,high,1
+US-06,US,FR-03,As a returning visitor I want the site to remember my language,medium,2
+US-07,US,FR-05,As a teacher I want to see education and completed subjects,high,1
+US-08,US,NFR-02,As a keyboard user I want to skip the header and see where focus is,medium,2
+AC-01,AC,US-01,"Given the home page, When I select RU, Then all text is Russian and html lang is ru",high,1
+AC-02,AC,US-02,"Given any language, When I select KK, Then text and page title are Kazakh and html lang is kk",high,1
+AC-03,AC,US-03,"Given the page, When I open the Projects section, Then Web Analyzer, Selana.nl and skills Swift TypeScript Python are shown",high,1
+AC-04,AC,US-04,"Given a 375 px wide screen, When I tap the menu button and a link, Then the menu opens, scrolls to the section and closes, with no horizontal scrolling in any language",high,2
+AC-05,AC,US-05,"Given the Contact section, When I view it, Then a LinkedIn link uses HTTPS and no phone number or address is shown",high,1
+AC-06,AC,US-06,"Given I selected EN, When I reload the page, Then it is still in English",medium,2
+AC-07,AC,US-07,"Given the Education and Subjects sections, When I view them, Then KBTU, major, high school and 5 subjects with descriptions are shown",high,1
+AC-08,AC,US-08,"Given keyboard-only use, When I press Tab on page load, Then the skip link receives visible focus",medium,2

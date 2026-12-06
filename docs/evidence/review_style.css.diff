@@ -1,0 +1,16 @@
+--- /home/claude/before_review_src/css/style.css	2026-12-06 16:17:38.544854679 +0500
++++ src/css/style.css	2026-12-06 16:17:38.562619731 +0500
+@@ -43,6 +43,13 @@
+   outline: 3px solid var(--brown-600);
+   outline-offset: 2px;
+ }
++/* Dark header/footer: light outline so focus is visible (contrast >= 3:1) */
++.site-header a:focus-visible,
++.site-header button:focus-visible,
++.site-footer a:focus-visible,
++.skip-link:focus-visible {
++  outline-color: var(--brown-300);
++}
+ 
+ .visually-hidden {
+   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
